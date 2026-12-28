@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Forge · Local studio</title><link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css"><script defer src="/sky.js"></script><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<img src="/logo.svg" width="34" alt=""><strong>Pixel<span>Forge</span></strong>
+<div class="spacer"></div><span id="device">Connecting…</span>
+<button id="help"><i data-icon="help"></i> Guide</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<canvas id="sky" aria-hidden="true" width="600" height="72"></canvas>
+<div><h1 aria-label="Text to Pixel Art"><canvas id="title" height="9" width="96">Text to Pixel Art</canvas></h1>
+<p>Generate sprites and icons on your own GPU.</p></div>
+</section>
+<div class="studio">
+<form id="settings" class="panel">
+<h2><i data-icon="sliders"></i> Generator</h2>
+<fieldset id="fields">
+<label for="model">Model</label>
+<div class="select"><select id="model"><option value="inventory">Inventory sprites · 64 × 64</option><option value="solid">Solid icons · 64 × 64</option><option value="large">Solid icons · 128 × 128 (experimental)</option></select><i data-icon="down"></i></div>
+<div class="line"><label for="prompt">Prompt</label><button type="button" id="shuffle"><i data-icon="shuffle"></i> Surprise me</button></div>
+<textarea id="prompt" rows="2" maxlength="160" required placeholder="Describe a sprite…">a purple potion</textarea>
+<div class="pair">
+<div><label for="seed">Seed</label><div class="seed"><input id="seed" type="number" min="0" max="4294967295" required value="123"><button type="button" id="dice" title="Randomize seed" aria-label="Randomize seed"><i data-icon="dice"></i></button></div></div>
+<div><label id="variationLabel">Variations</label><div role="group" aria-labelledby="variationLabel" id="counts"></div></div>
+</div>
+<div class="line"><label for="guidance">Guidance</label><output id="scale" for="guidance">1.5</output></div>
+<input id="guidance" type="range" min="0" max="5" step="0.1" value="1.5">
+<label id="cleanRow" hidden><input type="checkbox" checked id="clean"> Clean two-color edges</label>
+<button type="submit" id="generate"><i data-icon="spark"></i><span>Generate</span></button>
+</fieldset>
+</form>
+<section class="panel preview" id="preview">
+<div class="line"><h2><i data-icon="image"></i> Preview</h2>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><output id="zoom">4×</output><button id="plus" aria-label="Zoom in">+</button>
+<button id="expand" title="Expand preview" aria-label="Expand preview"><i data-icon="expand"></i></button></div></div>
+<div id="viewport"><div id="canvas"><img id="sprite" hidden alt=""><p id="empty">Your generated sprite will appear here.</p></div></div>
+<div id="variants" hidden></div>
+<div class="line bottom"><div><strong id="name">No image yet</strong><small id="stats"></small></div>
+<div class="exports"><a id="double" hidden download title="Download a nearest-neighbor 128 × 128 PNG">2× PNG</a>
+<a id="download" hidden download><i data-icon="download"></i> Download PNG</a></div></div>
+</section>
+</div>
+<div id="notice" role="status" hidden></div>
+<section class="gallery">
+<div class="line"><h2><i data-icon="history"></i> Gallery</h2>
+<div id="tabs"><button id="examples" aria-pressed="true">Examples</button><button id="recent" aria-pressed="false">History</button></div></div>
+<div id="gallery"></div><button id="more" hidden>Show more</button>
+</section>
+</main>
+<dialog id="guide"><div class="line"><h2>Prompt guide</h2><button id="close" aria-label="Close guide">×</button></div>
+<p>Start with one color and one object. Try <b>a blue sword</b> or <b>a yellow heart</b>.</p>
+<h3>Inventory sprites · Phase 5</h3><p>Red, green, blue or purple. Choose a potion, shield, crystal, sword, ring, book, mushroom or treasure chest.</p>
+<h3>Solid icons · Phases 6 and 9</h3><p>Also supports yellow and orange. Try a moon, robot, crown, camera, heart, star or bell. Cleanup reduces the image to two colors. The experimental 128 × 128 model uses the same underlying sprite grid.</p>
+<p>These small models work best with familiar labels. Keep the seed fixed to compare prompts. Increase guidance for a stronger prompt effect. At zero the model ignores text.</p>
+<p>Download PNG saves the selected variation at its native size. For sharper 128 × 128 icons choose a 64 × 64 model and use 2× PNG. It doubles each pixel exactly. The experimental larger model can produce broken outlines.</p>
+<p>History stays on this computer under <code>runs/studio</code>. Timing covers sampling and pixel conversion. Memory shows peak allocated GPU memory during sampling.</p>
+</dialog>
+</body></html>
